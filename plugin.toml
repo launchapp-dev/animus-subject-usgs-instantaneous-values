@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-usgs-instantaneous-values"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "USGS instantaneous water values subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-usgs-instantaneous-values"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "usgs.instantaneous_value/list",
+  "usgs.instantaneous_value/get",
+  "usgs.instantaneous_value/schema",
+  "health/check",
+]
+subject_kinds = ["usgs.instantaneous_value"]
+
+[[env]]
+key = "USGS_IV_API_URL"
+description = "Optional USGS instantaneous values API URL. Defaults to https://waterservices.usgs.gov/nwis/iv/."
+required = false
+
+[[env]]
+key = "USGS_SITES"
+description = "Comma-separated USGS site ids. Defaults to 01646500."
+required = false
+
+[[env]]
+key = "USGS_PARAMETER_CD"
+description = "Comma-separated USGS parameter codes. Defaults to 00060."
+required = false
+
+[[env]]
+key = "USGS_PERIOD"
+description = "ISO-8601 period used when start/end are not set. Defaults to PT2H."
+required = false
+
+[[env]]
+key = "USGS_START_DT"
+description = "Optional start datetime for the service."
+required = false
+
+[[env]]
+key = "USGS_END_DT"
+description = "Optional end datetime for the service."
+required = false
+
+[[env]]
+key = "USGS_SITE_STATUS"
+description = "Optional site status filter. Defaults to all."
+required = false
+
+[[env]]
+key = "USGS_QUERY"
+description = "Optional local text query applied to observation metadata."
+required = false
+
+[[env]]
+key = "USGS_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
